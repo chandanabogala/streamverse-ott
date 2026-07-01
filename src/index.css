@@ -1,0 +1,135 @@
+@import "tailwindcss";
+
+@theme {
+  --color-netflix: #E50914;
+  --color-prime: #00A8FF;
+  --color-aha: #FF5A22;
+  
+  --color-dark-base: #000000;
+  --color-dark-deep: #050505;
+  --color-dark-surface: #121212;
+  --color-dark-card: #1c1c1e;
+  --color-dark-light: #2c2c2e;
+  
+  --color-accent-red: #E50914;
+  --color-accent-blue: #00A8FF;
+  --color-accent-purple: #8B5CF6;
+
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-fade-in: fadeIn 0.3s ease-out forwards;
+  --animate-slide-up: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-scale-in: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+
+  @keyframes fadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes slideUp {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes scaleIn {
+    0% { transform: scale(0.9); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-black text-gray-100 overflow-x-hidden font-sans antialiased;
+    background-image: 
+      radial-gradient(circle at 50% -20%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(0, 168, 255, 0.05) 0%, transparent 40%);
+    background-attachment: fixed;
+  }
+
+  /* Custom Sleek Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #000000;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2a2a2e;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8b5cf6;
+  }
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: rgba(18, 18, 18, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.glass-panel-heavy {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Custom Utilities for Neon Glows */
+.glow-red {
+  box-shadow: 0 0 20px rgba(229, 9, 20, 0.15);
+}
+.glow-blue {
+  box-shadow: 0 0 20px rgba(0, 168, 255, 0.15);
+}
+.glow-purple {
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+.glow-hover:hover {
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.3);
+  border-color: rgba(139, 92, 246, 0.4);
+}
+
+/* Hide scrollbars for row sliders but keep scroll functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+/* Shimmer Effect for Loading placeholders */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #121212 25%, #1c1c1e 37%, #121212 63%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Styled HTML5 Video range input */
+input[type="range"] {
+  accent-color: #E50914;
+}
+
+/* Kids mode overrides */
+.kids-theme {
+  --kids-bg: #0f172a;
+  background-color: var(--kids-bg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(244, 63, 94, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(14, 165, 233, 0.15) 0%, transparent 40%);
+}
+
+.kids-theme ::-webkit-scrollbar-thumb {
+  background: #f43f5e;
+}
